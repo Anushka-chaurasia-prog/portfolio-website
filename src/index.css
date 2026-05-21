@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* HSL Color System */
+  --color-canvas-bg: hsl(225, 20%, 6%);
+  --color-card-glass: hsla(225, 18%, 11%, 0.6);
+  --color-card-glass-hover: hsla(225, 18%, 15%, 0.85);
+  --color-border-grid: hsl(225, 12%, 15%);
+  --color-border-light: hsl(225, 12%, 25%);
+  
+  --color-accent-mint: hsl(152, 75%, 55%);
+  --color-accent-mint-glow: hsla(152, 75%, 55%, 0.15);
+  --color-accent-indigo: hsl(248, 85%, 68%);
+  --color-accent-indigo-glow: hsla(248, 85%, 68%, 0.15);
+  --color-accent-sunset: hsl(15, 90%, 60%);
+  --color-accent-sunset-glow: hsla(15, 90%, 60%, 0.15);
+
+  --color-text-title: hsl(0, 0%, 98%);
+  --color-text-body: hsl(220, 10%, 75%);
+  --color-text-muted: hsl(220, 8%, 55%);
+
+  /* Typography Scales */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Global Transition Defaults */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset and Core Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-light) var(--color-canvas-bg);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas-bg);
+  /* Blueprint Dot Matrix Grid */
+  background-image: 
+    radial-gradient(var(--color-border-grid) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--color-text-body);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Floating background gradient blobs */
+.bg-blob-indigo {
+  position: fixed;
+  top: 15%;
+  left: 10%;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-indigo-glow) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.bg-blob-sunset {
+  position: fixed;
+  bottom: 20%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-sunset-glow) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Master Container: Asymmetrical Editorial Margins */
+#root {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  border-left: 1px solid var(--color-border-grid);
+  border-right: 1px solid var(--color-border-grid);
+  min-height: 100vh;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  #root {
+    padding: 0 20px;
+    border: none;
+  }
+}
+
+/* Common Layout Line Dividers */
+.editorial-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border-grid);
+  margin: 0;
+}
+
+.editorial-vertical-line {
+  width: 1px;
+  background-color: var(--color-border-grid);
+}
+
+/* Typography & Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text-title);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Monospace Details */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent-mint);
+}
+
+/* Interactive Elements & Buttons */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Premium Magnetic Button Effect */
+.magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-title);
+  border: 1px solid var(--color-border-light);
+  background-color: transparent;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  transition: 0.5s;
+}
+
+.magnetic-btn:hover::before {
+  left: 100%;
+}
+
+.magnetic-btn:hover {
+  border-color: var(--color-accent-mint);
+  box-shadow: 0 0 15px var(--color-accent-mint-glow);
+  transform: translateY(-2px);
+}
+
+.magnetic-btn-primary {
+  background-color: var(--color-card-glass);
+  border-color: var(--color-accent-mint);
+  color: var(--color-accent-mint);
+}
+
+.magnetic-btn-primary:hover {
+  background-color: var(--color-accent-mint);
+  color: var(--color-canvas-bg);
+  box-shadow: 0 0 20px rgba(57, 233, 145, 0.4);
+}
+
+/* Glow Badge styles */
+.glow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-card-glass);
+  border: 1px solid var(--color-border-grid);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-title);
+}
+
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent-mint);
+  box-shadow: 0 0 8px var(--color-accent-mint);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.5; }
+}
+
+/* Fade-in Animation Classes for Scroll Reveals */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Grid & Section Spacers */
+.section-spacer {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section-spacer {
+    padding: 50px 0;
+  }
+}
+
+/* Modal Open Fade-in & Scroll Block */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* print-to-pdf styling */
+@media print {
+  /* General page sizing */
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Hide all web components */
+  header, 
+  main, 
+  footer, 
+  .bg-blob-indigo, 
+  .bg-blob-sunset, 
+  .magnetic-btn, 
+  .glow-badge, 
+  button {
+    display: none !important;
+  }
+
+  /* Re-format modal overlay container */
+  div[style*="modalOverlay"] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Re-format modal card */
+  div[style*="modalCard"] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Hide modal action row */
+  div[style*="actionHeader"] {
+    display: none !important;
+  }
+
+  /* Printable sheet body */
+  .resume-print-wrapper {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Text color fixes for black-and-white high contrast printing */
+  h1, h2, h3, h4, p, span, li, a, strong {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+
+  /* Force grid columns to keep double-column layout on paper */
+  div[style*="columnsGrid"] {
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr !important;
+    gap: 30px !important;
+    width: 100% !important;
+  }
+
+  /* Remove glass card backgrounds and force dark borders under print */
+  div[style*="divider"] {
+    background-color: #dddddd !important;
+  }
+
+  div[style*="timelineCard"] {
+    border-left: 1px solid #cccccc !important;
+  }
+
+  div[style*="simpleAssetCard"], 
+  div[style*="skillsMatrixBox"], 
+  div[style*="projectCard"] {
+    background-color: transparent !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+
+  span[style*="monoHeading"] {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #cccccc !important;
+    padding-bottom: 2px !important;
+    display: block !important;
+    margin-bottom: 8px !important;
+  }
+
+  span[style*="candidateTitle"] {
+    color: #333333 !important;
+    font-weight: bold !important;
+  }
+
+  span[style*="cardCompany"] {
+    color: #555555 !important;
+    font-weight: bold !important;
+  }
+
+  span[style*="projectTag"] {
+    border: 1px solid #cccccc !important;
+    color: #333333 !important;
+  }
+}
